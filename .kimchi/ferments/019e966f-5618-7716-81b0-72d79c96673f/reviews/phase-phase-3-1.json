@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "fermentId": "019e966f-5618-7716-81b0-72d79c96673f",
+  "phaseId": "phase-3",
+  "phaseName": "Social & Profile Layer",
+  "attempt": 1,
+  "timestamp": "2026-06-05T08:46:28.930Z",
+  "goal": "Add leaderboard with filters, share card modal with social links, and profile dashboard with stats and badges",
+  "summary": "Phase 3 complete. Built all social and profile features: leaderboard page at /leaderboard with top 3 podium (gold/silver/bronze), filter tabs (All Time/This Week/Nearby with geolocation), full ranking list with user avatars and stats, loading skeletons, and demo data fallback. Share card modal (share-card.tsx) with territory polygon SVG visualization, stats grid (Area/Distance/Time/Pace), Web Share API + WhatsApp/Telegram/X/fallback buttons, copy link with animated checkmark. Integrated into map claim flow and demo run animation. Profile dashboard at /profile with avatar, stats cards, streak calendar, 8 achievement badges (earned/locked states), activity feed, bottom navigation, and logout. Created badges.ts and activity.ts utilities. All routes build cleanly.",
+  "stepSummaries": "  1. Build leaderboard page: query total territory area per user, top 3 podium, filters (All Time, This Week, Nearby) [verified]\n  2. Build share card modal: route shape graphic, stats (distance, time, pace, area), social share buttons + copy link [verified]\n  3. Build profile dashboard: stats cards, achievement badges, streak counter, activity feed [verified]",
+  "diffAvailable": false,
+  "flags": [],
+  "derivedGrade": "A",
+  "reviewerRationale": "All gates pass; project checks validate.",
+  "gateVerdicts": [
+    {
+      "id": "F1",
+      "verdict": "pass",
+      "rationale": "All steps verified with real build tests (npm run build exits 0). /leaderboard at 13 kB, /profile at 5.29 kB. Share-card integrated into existing components without breaking builds.",
+      "evidence": "Step 1: ✓ Compiled successfully, /leaderboard 13 kB. Step 2: ✓ Compiled successfully. Step 3: ✓ Compiled successfully, /profile 5.29 kB."
+    },
+    {
+      "id": "F2",
+      "verdict": "pass",
+      "rationale": "Phase goal was to add leaderboard with filters, share card modal with social links, and profile dashboard with stats and badges. All delivered: leaderboard with podium/filters/demo fallback, share card with SVG graphic/stats/social buttons/copy link, profile with stats/streak/badges/activity/nav.",
+      "evidence": "Files: src/app/leaderboard/page.tsx, src/components/share-card.tsx, src/app/profile/page.tsx, src/lib/badges.ts, src/lib/activity.ts."
+    },
+    {
+      "id": "F3",
+      "verdict": "pass",
+      "rationale": "Nothing deferred in Phase 3. All 3 steps completed. No known gaps.",
+      "evidence": "All steps step-1 through step-3 marked complete with pass verdicts."
+    }
+  ],
+  "projectChecks": {
+    "discovered": true,
+    "anyFailed": false,
+    "commands": [
+      {
+        "kind": "lint",
+        "command": "npm run lint",
+        "exitCode": 0,
+        "durationMs": 12,
+        "timedOut": false
+      }
+    ]
+  }
+}
