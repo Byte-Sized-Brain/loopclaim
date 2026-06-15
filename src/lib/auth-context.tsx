@@ -47,6 +47,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         parsedUser.display_name = parsedUser.username;
         migrateTerritoriesForUser(parsedUser.username, parsedUser.id);
         setUser(parsedUser);
+        // Keep middleware in sync when session is restored from localStorage
+        Cookies.set(COOKIE_NAME, '1', { expires: COOKIE_EXPIRY });
       } catch {
         localStorage.removeItem(STORAGE_KEY);
       }
